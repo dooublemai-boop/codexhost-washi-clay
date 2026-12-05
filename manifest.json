@@ -1,0 +1,47 @@
+{
+  "manifestVersion": 2,
+  "id": "washi-clay",
+  "name": {
+    "en": "Washi & Clay",
+    "zh-CN": "素笺陶墨"
+  },
+  "version": "1.0.0",
+  "author": "dooublemai-boop",
+  "repository": "https://github.com/dooublemai-boop/codexhost-washi-clay",
+  "description": {
+    "en": "Tactile paper-and-mineral theme suite for Codex Desktop and CH Web, with three curated paper palettes, customizable emphasis & typography, subtle paper grain, and zero-DOM-mutation metric coloring.",
+    "zh-CN": "面向 Codex Desktop 与 CH Web 的手作纸质感与矿物语义排版主题套装：内置三套东方纸韵色板、可选重点批注与字体预设、细腻纸纹，以及零 DOM 侵入的数据自动着色。"
+  },
+  "details": {
+    "en": "### Highlights\n\n- **Three Curated Paper Palettes (Light & Dark)**:\n  - **Washi & Clay (Flagship Default)**: Warm ivory cotton paper by day and kiln-fired charcoal by night, accented with terracotta and mineral pigments.\n  - **Atelier Folio**: Editorial cream folio paper with luminous amber highlighter emphasis and crisp metric callouts.\n  - **Ink & Celadon**: Xuan paper paired with Song-dynasty celadon glaze and vermilion seal accents for calm, long-session readability.\n- **Editorial Semantic Coloring**: Turns walls of monochrome output into structured reading pages—styled headings, terracotta/celadon list markers, folio blockquotes, paper-tag inline code, mineral syntax highlighting, and publication-grade tables.\n- **Zero-DOM-Mutation Metric Coloring (On by Default)**: Uses the native CSS Custom Highlight API (`CSS.highlights`) to color growth deltas (`+24.8%`), drops (`-41.5%`), numeric metrics (`62ms`, `99.4%`, `¥1,280`), and versions (`v2.4.0`) without inserting DOM nodes or disturbing streaming output and copy-paste.\n- **Flexible Reading Controls**: Switch between Ink / Highlighter / Classic bold emphasis, three Windows-safe CJK/Latin typography presets (Mixed Editorial, Warm Sans, Editorial Serif), and toggleable SVG paper grain.\n- **Cross-Platform & Pure Frontend**: Works seamlessly across both **Codex Desktop** and **CH Web / PWA** with shared Host settings, zero background processes, and instant Native fallback.\n\nRequires CodexHost **0.24.0 or later** with Host extension v2 support.",
+    "zh-CN": "### 核心特性\n\n- **内置三套东方纸韵色板（均支持浅色纸面与深色墨纸）**：\n  - **素笺陶墨（主打默认）**：象牙棉纸与窑变黑陶底面，配暖陶印墨与矿物颜料语义色，书房出版物般从容耐看。\n  - **拾光手账**：乳白道林纸与暮色皮面，配暖珀荧光批注与鲜明数据标注，扫读效率拉满。\n  - **砚纸青釉**：玉版宣纸与歙砚墨灰，宋瓷青釉搭配朱砂小印，冷暖平衡、长时间编码格外护眼。\n- **输出内容语义色彩分层**：让 AI 回复不再是一整片黑白字——多级标题装帧线、陶红/青釉列表序号、手账边注引用卡、纸签式行内代码、矿物颜料语法高亮与出版物风格数据表格。\n- **零 DOM 侵入数据自动着色（默认开启）**：基于浏览器原生 `CSS.highlights` API，在不向 React 节点插入任何标签、不影响流式输出与文本复制的前提下，自动为正增长（`+24.8%`）、负变化（`-41.5%`）、指标数值（`62ms` / `99.4%` / `¥1,280`）与版本号（`v2.4.0`）赋予温润矿物色，并精准避开普通序号（如“第 1 点”）。\n- **高度顺手的排版自定义**：支持「印墨色 / 荧光批注 / 经典纯墨」三种重点加粗风格、三套规避 Windows 点阵宋体的中英字体预设（英衬中黑 / 温润无衬线 / 书卷衬线），以及可调节细腻度的轻量化纸面纤维纹理。\n- **双端统一 · 零后台进程**：原生支持 **Codex Desktop 主窗口**、**CH Web / PWA** 与跨端独立设置页，偏好自动同步，随时可切回「原生」一键无痕撤销。\n\n需要支持 Host 扩展 v2 的 CodexHost **0.24.0 或更高版本**。"
+  },
+  "categories": ["appearance", "interface"],
+  "slots": ["appearance.theme"],
+  "icon": "assets/icon.png",
+  "screenshots": [
+    "assets/preview-washi-light.png",
+    "assets/preview-washi-dark.png",
+    "assets/preview-celadon-dark.png",
+    "assets/preview-settings.png"
+  ],
+  "page": {
+    "apiVersion": 1,
+    "entry": "page/index.mjs",
+    "style": "page/style.css",
+    "title": {
+      "en": "Washi & Clay",
+      "zh-CN": "素笺陶墨"
+    }
+  },
+  "desktop": {
+    "apiVersion": 1,
+    "script": "desktop.js",
+    "style": "desktop.css"
+  },
+  "web": {
+    "apiVersion": 1,
+    "entry": "web/index.mjs",
+    "style": "web/style.css"
+  }
+}

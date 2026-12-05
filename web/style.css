@@ -1,0 +1,884 @@
+/* ==========================================================================
+   Washi & Clay (素笺陶墨) — CH Web / PWA Theme Stylesheet
+   Marker prefix owned by CodexHost Web runtime: data-cx-ext-washi-clay-*
+   ========================================================================== */
+
+@media (forced-colors: none) {
+  /* ------------------------------------------------------------------------
+     1. PALETTE TOKENS (3 Original Paper Suites × Light & Dark)
+     ------------------------------------------------------------------------ */
+
+  /* 1A. Washi & Clay (素笺陶墨 · Flagship Default) — Light */
+  html[data-cx-ext-washi-clay-active][data-cx-ext-washi-clay-palette-washi-clay][data-cx-ext-washi-clay-light] {
+    color-scheme: light !important;
+    --wc-canvas: #f7f3ea;
+    --wc-sidebar: #efeae0;
+    --wc-surface: #fcfaf5;
+    --wc-raised: #f1ece1;
+    --wc-bubble: #ebe4d6;
+    --wc-field: #fcfaf5;
+    --wc-code: #f3efe6;
+    --wc-code-bar: #eae4d8;
+    --wc-quote: #f2ece0;
+    --wc-table-head: #ede7da;
+    --wc-table-stripe: rgb(120 96 68 / 3.5%);
+
+    --wc-ink: #221e1a;
+    --wc-secondary: #5a5248;
+    --wc-muted: #7d7468;
+    --wc-inverse: #fcfaf5;
+
+    --wc-border-soft: rgb(88 70 48 / 9%);
+    --wc-border: rgb(88 70 48 / 16%);
+    --wc-border-bold: rgb(88 70 48 / 28%);
+    --wc-hover: rgb(72 56 38 / 5.5%);
+    --wc-selected: rgb(196 91 56 / 11%);
+
+    --wc-accent: #c45b38;
+    --wc-accent-ink: #9f4122;
+    --wc-accent-soft: #f5dfd5;
+    --wc-accent-glow: rgb(196 91 56 / 16%);
+    --wc-action: #b64e2c;
+    --wc-action-hover: #963d20;
+
+    --wc-h1: #2b211a;
+    --wc-h2: #8f3c22;
+    --wc-h3: #2e5d5b;
+    --wc-strong-ink: #9c3d20;
+    --wc-strong-mark: rgb(228 168 106 / 28%);
+    --wc-em: #6e5339;
+    --wc-inline-bg: #eee7da;
+    --wc-inline-border: rgb(156 61 32 / 18%);
+    --wc-inline-ink: #8f3b22;
+    --wc-link: #295c82;
+    --wc-marker: #c45b38;
+    --wc-quote-bar: #c45b38;
+
+    --wc-data-pos-ink: #1e6b48;
+    --wc-data-pos-bg: rgb(30 107 72 / 11%);
+    --wc-data-neg-ink: #b5382e;
+    --wc-data-neg-bg: rgb(181 56 46 / 11%);
+    --wc-data-num-ink: #255a7d;
+    --wc-data-num-bg: rgb(37 90 125 / 10%);
+    --wc-data-ver-ink: #7a4b88;
+    --wc-data-ver-bg: rgb(122 75 136 / 11%);
+
+    --wc-syn-ink: #342f2a;
+    --wc-syn-kw: #a83c54;
+    --wc-syn-str: #2c6b4a;
+    --wc-syn-fn: #5e4c8f;
+    --wc-syn-const: #265f8a;
+    --wc-syn-param: #b55924;
+    --wc-syn-cmt: #8a8175;
+
+    --wc-success: #1e6b48;
+    --wc-success-wash: #e1efe6;
+    --wc-danger: #b5382e;
+    --wc-danger-wash: #f7e4e2;
+    --wc-warn: #915813;
+    --wc-warn-wash: #faeed8;
+    --wc-mask: rgb(34 26 18 / 42%);
+    --wc-shadow-card: 0 1px 2px rgb(58 44 28 / 6%), 0 8px 24px rgb(58 44 28 / 7%);
+    --wc-inset-top: inset 0 1px 0 rgb(255 255 255 / 78%);
+  }
+
+  /* 1B. Washi & Clay (素笺陶墨 · Flagship Default) — Dark */
+  html[data-cx-ext-washi-clay-active][data-cx-ext-washi-clay-palette-washi-clay][data-cx-ext-washi-clay-dark] {
+    color-scheme: dark !important;
+    --wc-canvas: #1b1916;
+    --wc-sidebar: #141210;
+    --wc-surface: #24211d;
+    --wc-raised: #2d2924;
+    --wc-bubble: #2a2520;
+    --wc-field: #24211d;
+    --wc-code: #151310;
+    --wc-code-bar: #211e1a;
+    --wc-quote: #221f1b;
+    --wc-table-head: #24201c;
+    --wc-table-stripe: rgb(255 238 214 / 2.5%);
+
+    --wc-ink: #efeae0;
+    --wc-secondary: #c1b8aa;
+    --wc-muted: #938a7d;
+    --wc-inverse: #191613;
+
+    --wc-border-soft: rgb(245 232 212 / 8%);
+    --wc-border: rgb(245 232 212 / 14%);
+    --wc-border-bold: rgb(245 232 212 / 24%);
+    --wc-hover: rgb(245 236 222 / 6%);
+    --wc-selected: rgb(222 126 91 / 14%);
+
+    --wc-accent: #de7e5b;
+    --wc-accent-ink: #eb9879;
+    --wc-accent-soft: #412a21;
+    --wc-accent-glow: rgb(222 126 91 / 20%);
+    --wc-action: #c4623e;
+    --wc-action-hover: #d87450;
+
+    --wc-h1: #f5efe4;
+    --wc-h2: #e79678;
+    --wc-h3: #83beb7;
+    --wc-strong-ink: #eba182;
+    --wc-strong-mark: rgb(222 146 91 / 24%);
+    --wc-em: #d4bf9f;
+    --wc-inline-bg: #2a241f;
+    --wc-inline-border: rgb(222 126 91 / 24%);
+    --wc-inline-ink: #eeaa8e;
+    --wc-link: #8bb8de;
+    --wc-marker: #de7e5b;
+    --wc-quote-bar: #de7e5b;
+
+    --wc-data-pos-ink: #7cd1a4;
+    --wc-data-pos-bg: rgb(124 209 164 / 13%);
+    --wc-data-neg-ink: #f08e84;
+    --wc-data-neg-bg: rgb(240 142 132 / 14%);
+    --wc-data-num-ink: #89bfe6;
+    --wc-data-num-bg: rgb(137 191 230 / 13%);
+    --wc-data-ver-ink: #cba6e6;
+    --wc-data-ver-bg: rgb(203 166 230 / 13%);
+
+    --wc-syn-ink: #ded8cd;
+    --wc-syn-kw: #ea9ab0;
+    --wc-syn-str: #8ec99e;
+    --wc-syn-fn: #c4b2eb;
+    --wc-syn-const: #8bbbe8;
+    --wc-syn-param: #e8a574;
+    --wc-syn-cmt: #888074;
+
+    --wc-success: #7cd1a4;
+    --wc-success-wash: #1f362a;
+    --wc-danger: #f08e84;
+    --wc-danger-wash: #3c2524;
+    --wc-warn: #e5b769;
+    --wc-warn-wash: #3b301f;
+    --wc-mask: rgb(0 0 0 / 58%);
+    --wc-shadow-card: 0 2px 4px rgb(0 0 0 / 28%), 0 12px 28px rgb(0 0 0 / 34%);
+    --wc-inset-top: inset 0 1px 0 rgb(255 245 230 / 6%);
+  }
+
+  /* 2A. Atelier Folio (拾光手账) — Light */
+  html[data-cx-ext-washi-clay-active][data-cx-ext-washi-clay-palette-atelier-folio][data-cx-ext-washi-clay-light] {
+    color-scheme: light !important;
+    --wc-canvas: #faf7f0;
+    --wc-sidebar: #f2ece0;
+    --wc-surface: #ffffff;
+    --wc-raised: #f4eee1;
+    --wc-bubble: #efe7d5;
+    --wc-field: #ffffff;
+    --wc-code: #f6f2e9;
+    --wc-code-bar: #ede6d7;
+    --wc-quote: #fcf6e6;
+    --wc-table-head: #f1e9d8;
+    --wc-table-stripe: rgb(168 128 66 / 4.5%);
+
+    --wc-ink: #1f1b16;
+    --wc-secondary: #574e42;
+    --wc-muted: #7c7162;
+    --wc-inverse: #ffffff;
+
+    --wc-border-soft: rgb(110 86 50 / 10%);
+    --wc-border: rgb(110 86 50 / 18%);
+    --wc-border-bold: rgb(110 86 50 / 30%);
+    --wc-hover: rgb(104 78 40 / 6%);
+    --wc-selected: rgb(208 104 52 / 12%);
+
+    --wc-accent: #d46534;
+    --wc-accent-ink: #b04b20;
+    --wc-accent-soft: #fae2d2;
+    --wc-accent-glow: rgb(212 101 52 / 18%);
+    --wc-action: #c65827;
+    --wc-action-hover: #a5441a;
+
+    --wc-h1: #1f1b16;
+    --wc-h2: #b54c22;
+    --wc-h3: #8c6218;
+    --wc-strong-ink: #a8421b;
+    --wc-strong-mark: rgb(246 196 92 / 36%);
+    --wc-em: #75532c;
+    --wc-inline-bg: #f4ebd8;
+    --wc-inline-border: rgb(184 96 36 / 24%);
+    --wc-inline-ink: #a6461d;
+    --wc-link: #1f638d;
+    --wc-marker: #d46534;
+    --wc-quote-bar: #d9902b;
+
+    --wc-data-pos-ink: #166e46;
+    --wc-data-pos-bg: rgb(26 130 82 / 14%);
+    --wc-data-neg-ink: #bd312c;
+    --wc-data-neg-bg: rgb(198 54 48 / 13%);
+    --wc-data-num-ink: #1d5d8c;
+    --wc-data-num-bg: rgb(34 106 160 / 12%);
+    --wc-data-ver-ink: #7d4596;
+    --wc-data-ver-bg: rgb(134 74 162 / 13%);
+
+    --wc-syn-ink: #312b24;
+    --wc-syn-kw: #b83a56;
+    --wc-syn-str: #22704a;
+    --wc-syn-fn: #63499e;
+    --wc-syn-const: #1c6294;
+    --wc-syn-param: #c25b1c;
+    --wc-syn-cmt: #8b7f6f;
+
+    --wc-success: #166e46;
+    --wc-success-wash: #def1e7;
+    --wc-danger: #bd312c;
+    --wc-danger-wash: #fae4e2;
+    --wc-warn: #945d0e;
+    --wc-warn-wash: #fcf0d6;
+    --wc-mask: rgb(38 28 16 / 42%);
+    --wc-shadow-card: 0 2px 4px rgb(74 52 24 / 6%), 0 10px 26px rgb(74 52 24 / 8%);
+    --wc-inset-top: inset 0 1px 0 rgb(255 255 255 / 92%);
+  }
+
+  /* 2B. Atelier Folio (拾光手账) — Dark */
+  html[data-cx-ext-washi-clay-active][data-cx-ext-washi-clay-palette-atelier-folio][data-cx-ext-washi-clay-dark] {
+    color-scheme: dark !important;
+    --wc-canvas: #1e1b17;
+    --wc-sidebar: #161411;
+    --wc-surface: #28241e;
+    --wc-raised: #332d25;
+    --wc-bubble: #302a21;
+    --wc-field: #28241e;
+    --wc-code: #171411;
+    --wc-code-bar: #25201a;
+    --wc-quote: #272219;
+    --wc-table-head: #2a251e;
+    --wc-table-stripe: rgb(255 228 182 / 3%);
+
+    --wc-ink: #f3ede2;
+    --wc-secondary: #c7bca9;
+    --wc-muted: #9b8f7c;
+    --wc-inverse: #1c1814;
+
+    --wc-border-soft: rgb(248 228 196 / 9%);
+    --wc-border: rgb(248 228 196 / 16%);
+    --wc-border-bold: rgb(248 228 196 / 26%);
+    --wc-hover: rgb(252 238 216 / 6.5%);
+    --wc-selected: rgb(235 142 82 / 16%);
+
+    --wc-accent: #e88952;
+    --wc-accent-ink: #f2a474;
+    --wc-accent-soft: #472e1e;
+    --wc-accent-glow: rgb(232 137 82 / 22%);
+    --wc-action: #d2723c;
+    --wc-action-hover: #e4844e;
+
+    --wc-h1: #f7f1e5;
+    --wc-h2: #f0a170;
+    --wc-h3: #e8c174;
+    --wc-strong-ink: #f3ae7e;
+    --wc-strong-mark: rgb(238 178 78 / 26%);
+    --wc-em: #dec69f;
+    --wc-inline-bg: #2f281f;
+    --wc-inline-border: rgb(232 137 82 / 28%);
+    --wc-inline-ink: #f5b384;
+    --wc-link: #87c0eb;
+    --wc-marker: #e88952;
+    --wc-quote-bar: #e6b458;
+
+    --wc-data-pos-ink: #78dbab;
+    --wc-data-pos-bg: rgb(120 219 171 / 16%);
+    --wc-data-neg-ink: #f79288;
+    --wc-data-neg-bg: rgb(247 146 136 / 16%);
+    --wc-data-num-ink: #8bc6f2;
+    --wc-data-num-bg: rgb(139 198 242 / 15%);
+    --wc-data-ver-ink: #d5aff2;
+    --wc-data-ver-bg: rgb(213 175 242 / 15%);
+
+    --wc-syn-ink: #e2dacd;
+    --wc-syn-kw: #f29eb4;
+    --wc-syn-str: #8ed6a4;
+    --wc-syn-fn: #cbb6f5;
+    --wc-syn-const: #8bc4f0;
+    --wc-syn-param: #f0ae76;
+    --wc-syn-cmt: #8e8372;
+
+    --wc-success: #78dbab;
+    --wc-success-wash: #1f392c;
+    --wc-danger: #f79288;
+    --wc-danger-wash: #402625;
+    --wc-warn: #ebc06c;
+    --wc-warn-wash: #3e321f;
+    --wc-mask: rgb(0 0 0 / 60%);
+    --wc-shadow-card: 0 2px 5px rgb(0 0 0 / 32%), 0 14px 30px rgb(0 0 0 / 38%);
+    --wc-inset-top: inset 0 1px 0 rgb(255 240 216 / 7%);
+  }
+
+  /* 3A. Ink & Celadon (砚纸青釉) — Light */
+  html[data-cx-ext-washi-clay-active][data-cx-ext-washi-clay-palette-ink-celadon][data-cx-ext-washi-clay-light] {
+    color-scheme: light !important;
+    --wc-canvas: #f5f5ef;
+    --wc-sidebar: #ecece4;
+    --wc-surface: #fbfbf8;
+    --wc-raised: #ecece3;
+    --wc-bubble: #e6ebe6;
+    --wc-field: #fbfbf8;
+    --wc-code: #eff1ec;
+    --wc-code-bar: #e5e8e1;
+    --wc-quote: #edf1ed;
+    --wc-table-head: #e6eae5;
+    --wc-table-stripe: rgb(42 84 78 / 3.5%);
+
+    --wc-ink: #1a201f;
+    --wc-secondary: #495452;
+    --wc-muted: #6c7774;
+    --wc-inverse: #fbfbf8;
+
+    --wc-border-soft: rgb(38 66 62 / 9%);
+    --wc-border: rgb(38 66 62 / 16%);
+    --wc-border-bold: rgb(38 66 62 / 26%);
+    --wc-hover: rgb(32 62 58 / 5.5%);
+    --wc-selected: rgb(44 114 108 / 11%);
+
+    --wc-accent: #2d736c;
+    --wc-accent-ink: #1e5751;
+    --wc-accent-soft: #d9ebe8;
+    --wc-accent-glow: rgb(45 115 108 / 16%);
+    --wc-action: #276861;
+    --wc-action-hover: #1d524c;
+
+    --wc-h1: #182322;
+    --wc-h2: #24615b;
+    --wc-h3: #9e452e;
+    --wc-strong-ink: #b3492e;
+    --wc-strong-mark: rgb(196 106 72 / 19%);
+    --wc-em: #3b635e;
+    --wc-inline-bg: #e7eeeb;
+    --wc-inline-border: rgb(45 115 108 / 22%);
+    --wc-inline-ink: #1e5c56;
+    --wc-link: #235d8c;
+    --wc-marker: #c25539;
+    --wc-quote-bar: #2d736c;
+
+    --wc-data-pos-ink: #1e6e50;
+    --wc-data-pos-bg: rgb(30 110 80 / 11%);
+    --wc-data-neg-ink: #b83b32;
+    --wc-data-neg-bg: rgb(184 59 50 / 11%);
+    --wc-data-num-ink: #1f5d7a;
+    --wc-data-num-bg: rgb(31 93 122 / 10%);
+    --wc-data-ver-ink: #6a4c8a;
+    --wc-data-ver-bg: rgb(106 76 138 / 10%);
+
+    --wc-syn-ink: #27302f;
+    --wc-syn-kw: #a83c54;
+    --wc-syn-str: #256e53;
+    --wc-syn-fn: #524d8f;
+    --wc-syn-const: #216187;
+    --wc-syn-param: #b5592b;
+    --wc-syn-cmt: #76827f;
+
+    --wc-success: #1e6e50;
+    --wc-success-wash: #dff0e8;
+    --wc-danger: #b83b32;
+    --wc-danger-wash: #f8e4e2;
+    --wc-warn: #8c5a14;
+    --wc-warn-wash: #f9eed8;
+    --wc-mask: rgb(18 28 26 / 42%);
+    --wc-shadow-card: 0 1px 3px rgb(22 44 40 / 6%), 0 8px 24px rgb(22 44 40 / 6%);
+    --wc-inset-top: inset 0 1px 0 rgb(255 255 255 / 84%);
+  }
+
+  /* 3B. Ink & Celadon (砚纸青釉) — Dark */
+  html[data-cx-ext-washi-clay-active][data-cx-ext-washi-clay-palette-ink-celadon][data-cx-ext-washi-clay-dark] {
+    color-scheme: dark !important;
+    --wc-canvas: #171a1a;
+    --wc-sidebar: #111414;
+    --wc-surface: #202524;
+    --wc-raised: #29302f;
+    --wc-bubble: #232b2a;
+    --wc-field: #202524;
+    --wc-code: #121515;
+    --wc-code-bar: #1d2222;
+    --wc-quote: #1d2322;
+    --wc-table-head: #202626;
+    --wc-table-stripe: rgb(192 232 224 / 2.5%);
+
+    --wc-ink: #eaece8;
+    --wc-secondary: #b4bebc;
+    --wc-muted: #869290;
+    --wc-inverse: #141818;
+
+    --wc-border-soft: rgb(210 236 230 / 8%);
+    --wc-border: rgb(210 236 230 / 14%);
+    --wc-border-bold: rgb(210 236 230 / 24%);
+    --wc-hover: rgb(214 240 235 / 6%);
+    --wc-selected: rgb(108 184 174 / 15%);
+
+    --wc-accent: #6db9ae;
+    --wc-accent-ink: #8cd0c6;
+    --wc-accent-soft: #1f3936;
+    --wc-accent-glow: rgb(109 185 174 / 20%);
+    --wc-action: #4f9e93;
+    --wc-action-hover: #62b1a6;
+
+    --wc-h1: #f0f3ef;
+    --wc-h2: #82cbc0;
+    --wc-h3: #e39678;
+    --wc-strong-ink: #e8997b;
+    --wc-strong-mark: rgb(226 142 104 / 22%);
+    --wc-em: #a8ccc6;
+    --wc-inline-bg: #1f2928;
+    --wc-inline-border: rgb(109 185 174 / 26%);
+    --wc-inline-ink: #8fd4ca;
+    --wc-link: #87bae8;
+    --wc-marker: #df8669;
+    --wc-quote-bar: #6db9ae;
+
+    --wc-data-pos-ink: #7cd4aa;
+    --wc-data-pos-bg: rgb(124 212 170 / 14%);
+    --wc-data-neg-ink: #f08e84;
+    --wc-data-neg-bg: rgb(240 142 132 / 14%);
+    --wc-data-num-ink: #86c5e8;
+    --wc-data-num-bg: rgb(134 197 232 / 13%);
+    --wc-data-ver-ink: #c8a8eb;
+    --wc-data-ver-bg: rgb(200 168 235 / 13%);
+
+    --wc-syn-ink: #d5dddb;
+    --wc-syn-kw: #ea9bb2;
+    --wc-syn-str: #88cfad;
+    --wc-syn-fn: #beb0ed;
+    --wc-syn-const: #84bfe8;
+    --wc-syn-param: #e6a478;
+    --wc-syn-cmt: #7c8a88;
+
+    --wc-success: #7cd4aa;
+    --wc-success-wash: #1d362b;
+    --wc-danger: #f08e84;
+    --wc-danger-wash: #3c2525;
+    --wc-warn: #e5b769;
+    --wc-warn-wash: #392f20;
+    --wc-mask: rgb(0 0 0 / 60%);
+    --wc-shadow-card: 0 2px 5px rgb(0 0 0 / 32%), 0 12px 28px rgb(0 0 0 / 38%);
+    --wc-inset-top: inset 0 1px 0 rgb(220 248 242 / 6%);
+  }
+
+  /* ------------------------------------------------------------------------
+     2. TYPOGRAPHY PRESETS (Windows-safe: avoids jagged SimSun bitmap fallback)
+     ------------------------------------------------------------------------ */
+  html[data-cx-ext-washi-clay-active] {
+    --wc-font-ui: "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", sans-serif;
+    --wc-font-code: "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas, "Microsoft YaHei UI", monospace;
+    --wc-font-sans: "Segoe UI Variable Text", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Segoe UI", sans-serif;
+    --wc-font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STZhongsong", "FangSong", serif;
+    --wc-font-mixed: "Iowan Old Style", "Palatino Linotype", Georgia, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", sans-serif;
+    --wc-prose: var(--wc-font-mixed);
+    --wc-heading: var(--wc-font-serif);
+  }
+  html[data-cx-ext-washi-clay-active][data-cx-ext-washi-clay-font-sans] {
+    --wc-prose: var(--wc-font-sans);
+    --wc-heading: var(--wc-font-sans);
+  }
+  html[data-cx-ext-washi-clay-active][data-cx-ext-washi-clay-font-serif] {
+    --wc-prose: var(--wc-font-serif);
+    --wc-heading: var(--wc-font-serif);
+  }
+  html[data-cx-ext-washi-clay-active][data-cx-ext-washi-clay-font-mixed] {
+    --wc-prose: var(--wc-font-mixed);
+    --wc-heading: var(--wc-font-serif);
+  }
+
+  /* ------------------------------------------------------------------------
+     3. CH WEB SEMANTIC TOKEN OVERRIDES ON BODY
+     ------------------------------------------------------------------------ */
+  html[data-cx-ext-washi-clay-active] > body {
+    --ds-font-family-code: var(--wc-font-code);
+    --dsw-font-markdown-base: var(--dsh-content-font-size, 14px)/1.72 var(--wc-prose);
+    --dsw-font-markdown-base-strong: 650 var(--dsw-font-markdown-base);
+    --dsw-font-markdown-h1: 700 var(--dsw-font-markdown-h1-font-size, 22px)/1.32 var(--wc-heading);
+    --dsw-font-markdown-h2: 700 var(--dsw-font-markdown-h2-font-size, 18.5px)/1.38 var(--wc-heading);
+    --dsw-font-markdown-h3: 650 var(--dsw-font-markdown-h3-font-size, 16px)/1.44 var(--wc-heading);
+    --dsw-font-markdown-h4: 650 var(--dsw-font-markdown-base);
+
+    --dsh-boot-bg: var(--wc-canvas);
+    --dsw-alias-bg-base: var(--wc-canvas);
+    --dsw-alias-bg-layer-1: var(--wc-canvas);
+    --dsw-alias-bg-layer-2: var(--wc-surface);
+    --dsw-alias-bg-layer-3: var(--wc-raised);
+    --dsw-alias-bg-overlay: var(--wc-raised);
+    --dsw-alias-bg-document-preview: var(--wc-raised);
+    --dsw-alias-bg-document-selection: var(--wc-accent-glow);
+    --dsw-alias-bg-module-platform: var(--wc-sidebar);
+    --dsw-alias-bg-multi-select: var(--wc-raised);
+    --dsw-alias-bg-skeleton: var(--wc-hover);
+    --dsw-alias-bg-mask-3: var(--wc-mask);
+
+    --dsw-specific-sidebar-fill: var(--wc-sidebar);
+    --dsw-specific-sidebar-nav-item-active: var(--wc-selected);
+    --dsw-specific-sidebar-nav-item-active-accent: var(--wc-accent-soft);
+    --dsw-specific-sidebar-nav-item-hover: var(--wc-hover);
+    --dsw-specific-bubble: var(--wc-bubble);
+    --dsw-specific-bubble-highlight: var(--wc-accent-soft);
+    --dsw-specific-input-major: var(--wc-field);
+    --dsw-specific-selector: var(--wc-raised);
+    --dsw-specific-tip: var(--wc-raised);
+    --dsw-specific-menu: var(--wc-surface);
+    --dsw-menu-surface-fill: var(--wc-surface);
+    --dsw-alias-menu-group-header-fill: var(--wc-sidebar);
+    --dsw-alias-menu-icon: var(--wc-secondary);
+    --dsw-alias-tooltip-bg: #2a2621;
+    --dsw-alias-toast-bg: #2a2621;
+    --dsw-alias-toast-label: #f7f3ea;
+
+    --dsw-alias-border-inverted: var(--wc-border-soft);
+    --dsw-alias-border-inverted2: var(--wc-border-soft);
+    --dsw-alias-border-l1: var(--wc-border-soft);
+    --dsw-alias-border-l2: var(--wc-border);
+    --dsw-alias-border-l2-darkmode-thin: var(--wc-border);
+    --dsw-alias-border-l3: var(--wc-border);
+    --dsw-alias-border-l4: var(--wc-border-bold);
+
+    --dsw-alias-label-primary: var(--wc-ink);
+    --dsw-alias-label-primary-bluish: var(--wc-ink);
+    --dsw-alias-label-primary-dimmed: var(--wc-secondary);
+    --dsw-alias-label-primary-foreground: var(--wc-inverse);
+    --dsw-alias-label-primary-inverted: var(--wc-inverse);
+    --dsw-alias-label-secondary: var(--wc-secondary);
+    --dsw-alias-label-tertiary: var(--wc-muted);
+    --dsw-alias-label-caption: var(--wc-muted);
+    --dsw-alias-label-document-preview: var(--wc-muted);
+    --dsw-alias-link: var(--wc-link);
+
+    --dsw-alias-brand-primary: var(--wc-action);
+    --dsw-alias-brand-primary-invert: var(--wc-action);
+    --dsw-alias-brand-text: var(--wc-accent-ink);
+    --dsw-alias-brand-primary-new-colorprimary-new-color: var(--wc-accent-ink);
+
+    --dsw-alias-button-contrast-fill: var(--wc-action);
+    --dsw-alias-button-info-fill: var(--wc-action);
+    --dsw-alias-button-info-hover: var(--wc-action-hover);
+    --dsw-alias-button-primary-fill: var(--wc-action);
+    --dsw-alias-button-primary-hover: var(--wc-action-hover);
+    --dsw-alias-button-primary-dimmed: var(--wc-raised);
+    --dsw-alias-button-elevated-fill: var(--wc-surface);
+    --dsw-alias-button-floating-fill: var(--wc-surface);
+    --dsw-alias-button-floating-hover: var(--wc-raised);
+    --dsw-alias-button-ghost-active-fill: var(--wc-selected);
+    --dsw-alias-button-ghost-active-border: var(--wc-accent);
+    --dsw-alias-button-ghost-active-hover: var(--wc-accent-soft);
+
+    --dsw-alias-interactive-bg-hover: var(--wc-hover);
+    --dsw-alias-interactive-bg-hover-solid: var(--wc-raised);
+    --dsw-alias-interactive-bg-hover-accent: var(--wc-accent-soft);
+    --dsw-alias-interactive-bg-hover-danger: var(--wc-danger-wash);
+    --dsw-alias-interactive-bg-active: var(--wc-selected);
+
+    --dsw-alias-state-business-primary: var(--wc-accent-ink);
+    --dsw-alias-state-business-tertiary: var(--wc-accent-soft);
+    --dsw-alias-state-error-primary: var(--wc-danger);
+    --dsw-alias-state-error-secondary: var(--wc-danger);
+    --dsw-alias-state-success-primary: var(--wc-success);
+    --dsw-alias-state-success-secondary: var(--wc-success);
+    --dsw-alias-state-success-tertiary: var(--wc-success-wash);
+    --dsw-alias-state-warn-label: var(--wc-warn);
+    --dsw-alias-state-warn-primary: var(--wc-warn);
+    --dsw-alias-state-warn-secondary: var(--wc-warn);
+    --dsw-alias-state-warn-tertiary: var(--wc-warn-wash);
+
+    --dsw-alias-code-diff-added: var(--wc-success-wash);
+    --dsw-alias-code-diff-deleted: var(--wc-danger-wash);
+    --dsw-alias-file-diff-added-bg: var(--wc-success-wash);
+    --dsw-alias-file-diff-added-gutter: var(--wc-success-wash);
+    --dsw-alias-file-diff-added-marker: var(--wc-success);
+    --dsw-alias-file-diff-deleted-bg: var(--wc-danger-wash);
+    --dsw-alias-file-diff-deleted-gutter: var(--wc-danger-wash);
+    --dsw-alias-file-diff-deleted-marker: var(--wc-danger);
+
+    --dsw-alias-markdown-code-block: var(--wc-code);
+    --dsw-alias-markdown-code-block-banner: var(--wc-code-bar);
+    --dsw-alias-markdown-code-segment-selected: var(--wc-raised);
+    --dsw-alias-markdown-code-segment-unselected: var(--wc-code);
+    --dsw-alias-markdown-inline-code: var(--wc-inline-bg);
+    --dsw-alias-markdown-tag: var(--wc-raised);
+    --dsw-alias-markdown-citation: var(--wc-raised);
+    --dsw-alias-turn-trigger-bg: var(--wc-sidebar);
+    --dsw-alias-turn-trigger-bg-hover: var(--wc-hover);
+    --dsw-alias-scrollbar-bg-l1: var(--wc-border);
+    --dsw-alias-scrollbar-bg-l2: var(--wc-border);
+    --dsw-alias-scrollbar-hover-l1: var(--wc-border-bold);
+    --dsw-alias-scrollbar-hover-l2: var(--wc-border-bold);
+    --dsw-focus-ring-color: var(--wc-accent);
+
+    /* Mineral Syntax Highlight (Shiki) */
+    --shiki-background: var(--wc-code);
+    --shiki-foreground: var(--wc-syn-ink);
+    --shiki-token-constant: var(--wc-syn-const);
+    --shiki-token-string: var(--wc-syn-str);
+    --shiki-token-string-expression: var(--wc-syn-str);
+    --shiki-token-comment: var(--wc-syn-cmt);
+    --shiki-token-keyword: var(--wc-syn-kw);
+    --shiki-token-parameter: var(--wc-syn-param);
+    --shiki-token-function: var(--wc-syn-fn);
+    --shiki-token-punctuation: var(--wc-syn-ink);
+    --shiki-token-link: var(--wc-link);
+
+    accent-color: var(--wc-accent);
+    background-color: var(--wc-canvas);
+    color: var(--wc-ink);
+  }
+
+  /* ------------------------------------------------------------------------
+     4. SUBTLE TO HEAVY TACTILE PAPER GRAIN OVERLAY
+     ------------------------------------------------------------------------ */
+  html[data-cx-ext-washi-clay-active]:is([data-cx-ext-washi-clay-grain-fine], [data-cx-ext-washi-clay-grain-rich], [data-cx-ext-washi-clay-grain-heavy]) > body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background-repeat: repeat;
+    background-size: 220px 220px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+  }
+  html[data-cx-ext-washi-clay-active][data-cx-ext-washi-clay-grain-fine][data-cx-ext-washi-clay-light] > body::after {
+    opacity: 0.04;
+    mix-blend-mode: multiply;
+  }
+  html[data-cx-ext-washi-clay-active][data-cx-ext-washi-clay-grain-fine][data-cx-ext-washi-clay-dark] > body::after {
+    opacity: 0.055;
+    mix-blend-mode: soft-light;
+  }
+  html[data-cx-ext-washi-clay-active][data-cx-ext-washi-clay-grain-rich] > body::after {
+    background-size: 280px 280px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.065 0.075' numOctaves='4' seed='7' stitchTiles='stitch' result='t'/%3E%3CfeDiffuseLighting in='t' lighting-color='%23fff8ec' surfaceScale='1.5' result='l'%3E%3CfeDistantLight azimuth='45' elevation='64'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3Cg fill='none' stroke='%2378644c' stroke-opacity='0.22' stroke-width='0.8' stroke-linecap='round'%3E%3Cpath d='M22 34c9-3 18-1 26 2'/%3E%3Cpath d='M148 18c-6 8-10 15-12 24'/%3E%3Cpath d='M214 96c11 4 19 10 27 14'/%3E%3Cpath d='M74 152c-10 4-17 11-24 19'/%3E%3Cpath d='M182 212c12-2 22-6 31-11'/%3E%3Cpath d='M42 238c8 5 17 8 27 7'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  html[data-cx-ext-washi-clay-active][data-cx-ext-washi-clay-grain-rich][data-cx-ext-washi-clay-light] > body::after {
+    opacity: 0.16;
+    mix-blend-mode: multiply;
+  }
+  html[data-cx-ext-washi-clay-active][data-cx-ext-washi-clay-grain-rich][data-cx-ext-washi-clay-dark] > body::after {
+    background-size: 280px 280px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='pd'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.075 0.085' numOctaves='4' seed='7' stitchTiles='stitch' result='t'/%3E%3CfeDiffuseLighting in='t' lighting-color='%23ffe9c8' surfaceScale='2.1' result='l'%3E%3CfeDistantLight azimuth='45' elevation='44'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23pd)'/%3E%3Cg fill='none' stroke='%23e6d3b3' stroke-opacity='0.34' stroke-width='0.85' stroke-linecap='round'%3E%3Cpath d='M22 34c9-3 18-1 26 2'/%3E%3Cpath d='M148 18c-6 8-10 15-12 24'/%3E%3Cpath d='M214 96c11 4 19 10 27 14'/%3E%3Cpath d='M74 152c-10 4-17 11-24 19'/%3E%3Cpath d='M182 212c12-2 22-6 31-11'/%3E%3Cpath d='M42 238c8 5 17 8 27 7'/%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.08;
+    mix-blend-mode: screen;
+  }
+  html[data-cx-ext-washi-clay-active][data-cx-ext-washi-clay-grain-heavy] > body::after {
+    background-repeat: repeat, repeat, no-repeat;
+    background-size: 320px 320px, 180px 180px, 100% 100%;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.058 0.068' numOctaves='5' seed='11' stitchTiles='stitch' result='t'/%3E%3CfeDiffuseLighting in='t' lighting-color='%23fff6e6' surfaceScale='2.5' result='l'%3E%3CfeDistantLight azimuth='42' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3Cg fill='none' stroke='%236c553b' stroke-opacity='0.34' stroke-width='0.95' stroke-linecap='round'%3E%3Cpath d='M18 32c14-5 27-2 38 4'/%3E%3Cpath d='M132 16c-9 12-15 23-18 36'/%3E%3Cpath d='M238 48c15 6 25 14 35 21'/%3E%3Cpath d='M68 122c-14 6-24 15-34 26'/%3E%3Cpath d='M174 146c18-3 31-9 44-16'/%3E%3Cpath d='M282 178c-11 10-19 21-24 34'/%3E%3Cpath d='M36 226c14 8 27 11 41 10'/%3E%3Cpath d='M148 264c12 5 22 12 31 20'/%3E%3Cpath d='M242 276c-14 3-26 9-36 17'/%3E%3C/g%3E%3Cg fill='none' stroke='%23d8c3a3' stroke-opacity='0.32' stroke-width='0.8' stroke-linecap='round'%3E%3Cpath d='M92 64c11 4 21 3 31-2'/%3E%3Cpath d='M206 102c-8 11-12 21-14 32'/%3E%3Cpath d='M118 198c15 2 27 7 37 14'/%3E%3Cpath d='M26 286c11-7 23-11 35-12'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='0.5'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at 50% 30%, transparent 52%, rgb(72 54 34 / 16%) 100%);
+  }
+  html[data-cx-ext-washi-clay-active][data-cx-ext-washi-clay-grain-heavy][data-cx-ext-washi-clay-light] > body::after {
+    opacity: 0.34;
+    mix-blend-mode: multiply;
+  }
+  html[data-cx-ext-washi-clay-active][data-cx-ext-washi-clay-grain-heavy][data-cx-ext-washi-clay-dark] > body::after {
+    background-repeat: repeat, repeat, no-repeat;
+    background-size: 320px 320px, 180px 180px, 100% 100%;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='wd'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.072 0.086' numOctaves='5' seed='11' stitchTiles='stitch' result='t'/%3E%3CfeDiffuseLighting in='t' lighting-color='%23ffe9c8' surfaceScale='2.7' result='l'%3E%3CfeDistantLight azimuth='42' elevation='42'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23wd)'/%3E%3Cg fill='none' stroke='%23ebd4b0' stroke-opacity='0.44' stroke-width='0.9' stroke-linecap='round'%3E%3Cpath d='M18 32c14-5 27-2 38 4'/%3E%3Cpath d='M132 16c-9 12-15 23-18 36'/%3E%3Cpath d='M238 48c15 6 25 14 35 21'/%3E%3Cpath d='M68 122c-14 6-24 15-34 26'/%3E%3Cpath d='M174 146c18-3 31-9 44-16'/%3E%3Cpath d='M282 178c-11 10-19 21-24 34'/%3E%3Cpath d='M36 226c14 8 27 11 41 10'/%3E%3Cpath d='M148 264c12 5 22 12 31 20'/%3E%3Cpath d='M242 276c-14 3-26 9-36 17'/%3E%3C/g%3E%3Cg fill='none' stroke='%23d89c78' stroke-opacity='0.3' stroke-width='0.75' stroke-linecap='round'%3E%3Cpath d='M92 64c11 4 21 3 31-2'/%3E%3Cpath d='M206 102c-8 11-12 21-14 32'/%3E%3Cpath d='M118 198c15 2 27 7 37 14'/%3E%3Cpath d='M26 286c11-7 23-11 35-12'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='fd'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fd)' opacity='0.5'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at 50% 25%, rgb(255 234 200 / 10%) 0%, transparent 64%);
+    opacity: 0.135;
+    mix-blend-mode: screen;
+  }
+
+  /* ------------------------------------------------------------------------
+     5. CHROME & INTERACTIVE SURFACES (Sidebar, Composer, Selection, Caret)
+     ------------------------------------------------------------------------ */
+  html[data-cx-ext-washi-clay-active] ::selection {
+    background: var(--wc-accent-glow);
+  }
+  html[data-cx-ext-washi-clay-active] :is(input, textarea, [contenteditable="true"], [data-composer-input]) {
+    caret-color: var(--wc-accent);
+  }
+
+  /* Keep sidebar readable when host scheme differs from chosen paper scheme */
+  html[data-cx-ext-washi-clay-active] > body
+    :is([data-cx-region="sidebar"], div:has(> [data-window-drag]):has(> nav[aria-label]), [role="treeitem"]) {
+    --ch-sidebar-text-primary: var(--wc-ink);
+    --ch-sidebar-text-muted: var(--wc-muted);
+  }
+
+  /* Sidebar active indicator & expanded thread branch card */
+  html[data-cx-ext-washi-clay-active] [data-cx-region="sidebar"]
+    :is(button[aria-current="page"], [data-row-key][aria-selected="true"], [role="treeitem"][aria-selected="true"]) {
+    box-shadow: inset 3px 0 0 var(--wc-accent);
+  }
+  html[data-cx-ext-washi-clay-active] [data-cx-region="sidebar"]
+    [data-thread-branch]:not([data-thread-branch] [data-thread-branch]):has(> [role="group"]:not([hidden])) {
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--wc-surface) 42%, transparent);
+    box-shadow: inset 0 0 0 1px var(--wc-border-soft);
+  }
+
+  /* Tactile paper floating composer card (Single chat + Group chat) */
+  html[data-cx-ext-washi-clay-active] :is([data-composer-card], [data-group-chat-page] div:has(> textarea)) {
+    border-radius: 16px;
+    border-color: var(--wc-border);
+    box-shadow: var(--wc-shadow-card), var(--wc-inset-top);
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+  html[data-cx-ext-washi-clay-active] :is([data-composer-card], [data-group-chat-page] div:has(> textarea)):focus-within {
+    border-color: var(--wc-accent);
+    box-shadow: var(--wc-shadow-card), 0 0 0 3px var(--wc-accent-glow);
+  }
+
+  /* ------------------------------------------------------------------------
+     6. EDITORIAL SEMANTIC TYPOGRAPHY (Single Chat + Steps + Group Chat)
+     ------------------------------------------------------------------------ */
+  html[data-cx-ext-washi-clay-active]
+    :is([data-selection-answer], [data-step-process-content], [data-chat-flow], [data-group-msg-seq]) {
+    font-variant-numeric: tabular-nums;
+  }
+
+  html[data-cx-ext-washi-clay-active]
+    :is([data-selection-answer], [data-step-process-content], [data-group-msg-seq]) h1 {
+    color: var(--wc-h1);
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid color-mix(in srgb, var(--wc-accent) 30%, var(--wc-border-soft));
+    letter-spacing: -0.02em;
+  }
+  html[data-cx-ext-washi-clay-active]
+    :is([data-selection-answer], [data-step-process-content], [data-group-msg-seq]) h2 {
+    color: var(--wc-h2);
+    padding-left: 10px;
+    border-left: 3px solid var(--wc-accent);
+  }
+  html[data-cx-ext-washi-clay-active]
+    :is([data-selection-answer], [data-step-process-content], [data-group-msg-seq]) h3 {
+    color: var(--wc-h3);
+  }
+
+  /* Bold emphasis modes (Option C: Ink / Highlighter / Classic) */
+  html[data-cx-ext-washi-clay-active][data-cx-ext-washi-clay-em-ink]
+    :is([data-selection-answer], [data-step-process-content], [data-group-msg-seq])
+    :is(strong, b):not(h1 *, h2 *, h3 *, h4 *, pre *, code *, button *, [role="button"] *) {
+    color: var(--wc-strong-ink);
+    font-weight: 660;
+  }
+  html[data-cx-ext-washi-clay-active][data-cx-ext-washi-clay-em-marker]
+    :is([data-selection-answer], [data-step-process-content], [data-group-msg-seq])
+    :is(strong, b):not(h1 *, h2 *, h3 *, h4 *, pre *, code *, button *, [role="button"] *) {
+    color: var(--wc-ink);
+    font-weight: 650;
+    background: linear-gradient(180deg, transparent 36%, var(--wc-strong-mark) 36%, var(--wc-strong-mark) 96%, transparent 96%);
+    padding: 0 3px;
+    border-radius: 3px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  html[data-cx-ext-washi-clay-active][data-cx-ext-washi-clay-em-classic]
+    :is([data-selection-answer], [data-step-process-content], [data-group-msg-seq])
+    :is(strong, b):not(h1 *, h2 *, h3 *, h4 *, pre *, code *, button *, [role="button"] *) {
+    color: var(--wc-ink);
+    font-weight: 700;
+  }
+
+  html[data-cx-ext-washi-clay-active]
+    :is([data-selection-answer], [data-step-process-content], [data-group-msg-seq]) em {
+    color: var(--wc-em);
+  }
+
+  /* Paper-tag inline code */
+  html[data-cx-ext-washi-clay-active]
+    :is([data-selection-answer], [data-step-process-content], [data-group-msg-seq]) :not(pre) > code {
+    background-color: var(--wc-inline-bg);
+    border: 1px solid var(--wc-inline-border);
+    color: var(--wc-inline-ink);
+    border-radius: 5px;
+    padding: 0.5px 6px;
+  }
+
+  /* Folio margin-note blockquote */
+  html[data-cx-ext-washi-clay-active]
+    :is([data-selection-answer], [data-step-process-content], [data-group-msg-seq]) blockquote {
+    border-left: 3px solid var(--wc-quote-bar);
+    background: var(--wc-quote);
+    color: var(--wc-secondary);
+    padding: 10px 15px;
+    border-radius: 0 10px 10px 0;
+    box-shadow: var(--wc-inset-top);
+  }
+
+  /* Terracotta / vermilion list markers */
+  html[data-cx-ext-washi-clay-active]
+    :is([data-selection-answer], [data-step-process-content], [data-group-msg-seq]) li::marker {
+    color: var(--wc-marker);
+    font-weight: 600;
+  }
+
+  /* Links */
+  html[data-cx-ext-washi-clay-active]
+    :is([data-selection-answer], [data-step-process-content], [data-group-msg-seq]) a:not([role="button"]) {
+    color: var(--wc-link);
+    text-decoration-color: color-mix(in srgb, var(--wc-link) 45%, transparent);
+    text-underline-offset: 3px;
+  }
+
+  /* Code block card polish */
+  html[data-cx-ext-washi-clay-active]
+    :is([data-selection-answer], [data-step-process-content], [data-group-msg-seq]) .md-code-block {
+    border: 1px solid var(--wc-border);
+    box-shadow: var(--wc-inset-top);
+  }
+  html[data-cx-ext-washi-clay-active]
+    :is([data-selection-answer], [data-step-process-content], [data-group-msg-seq]) [data-code-block-banner] {
+    border-bottom: 1px solid var(--wc-border-soft);
+  }
+
+  /* Publication-grade tables */
+  html[data-cx-ext-washi-clay-active]
+    :is([data-selection-answer], [data-step-process-content], [data-group-msg-seq]) table {
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    background: var(--wc-surface);
+    border: 1px solid var(--wc-border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  html[data-cx-ext-washi-clay-active]
+    :is([data-selection-answer], [data-step-process-content], [data-group-msg-seq]) thead th {
+    background: var(--wc-table-head);
+    color: var(--wc-secondary);
+    border-bottom: 1.5px solid var(--wc-border);
+    font-weight: 650;
+  }
+  html[data-cx-ext-washi-clay-active]
+    :is([data-selection-answer], [data-step-process-content], [data-group-msg-seq]) tbody td {
+    border-bottom: 1px solid var(--wc-border-soft);
+  }
+  html[data-cx-ext-washi-clay-active]
+    :is([data-selection-answer], [data-step-process-content], [data-group-msg-seq]) tbody tr:nth-child(even) {
+    background: var(--wc-table-stripe);
+  }
+  html[data-cx-ext-washi-clay-active]
+    :is([data-selection-answer], [data-step-process-content], [data-group-msg-seq]) tbody tr:hover {
+    background: var(--wc-hover);
+  }
+
+  /* ------------------------------------------------------------------------
+     7. ZERO-DOM-MUTATION METRIC HIGHLIGHTING (Literal colors + root pseudo
+        for universal Chrome 105+ / Android WebView / Safari 17.2+ support)
+     ------------------------------------------------------------------------ */
+  ::highlight(wc-washi-light-pos) { color: #1e6b48; background-color: rgb(30 107 72 / 12%); }
+  ::highlight(wc-washi-light-neg) { color: #b5382e; background-color: rgb(181 56 46 / 12%); }
+  ::highlight(wc-washi-light-num) { color: #255a7d; background-color: rgb(37 90 125 / 11%); }
+  ::highlight(wc-washi-light-ver) { color: #7a4b88; background-color: rgb(122 75 136 / 11%); }
+
+  ::highlight(wc-washi-dark-pos) { color: #7cd1a4; background-color: rgb(124 209 164 / 15%); }
+  ::highlight(wc-washi-dark-neg) { color: #f08e84; background-color: rgb(240 142 132 / 16%); }
+  ::highlight(wc-washi-dark-num) { color: #89bfe6; background-color: rgb(137 191 230 / 15%); }
+  ::highlight(wc-washi-dark-ver) { color: #cba6e6; background-color: rgb(203 166 230 / 15%); }
+
+  ::highlight(wc-folio-light-pos) { color: #166e46; background-color: rgb(26 130 82 / 14%); }
+  ::highlight(wc-folio-light-neg) { color: #bd312c; background-color: rgb(198 54 48 / 13%); }
+  ::highlight(wc-folio-light-num) { color: #1d5d8c; background-color: rgb(34 106 160 / 12%); }
+  ::highlight(wc-folio-light-ver) { color: #7d4596; background-color: rgb(134 74 162 / 13%); }
+
+  ::highlight(wc-folio-dark-pos) { color: #78dbab; background-color: rgb(120 219 171 / 16%); }
+  ::highlight(wc-folio-dark-neg) { color: #f79288; background-color: rgb(247 146 136 / 16%); }
+  ::highlight(wc-folio-dark-num) { color: #8bc6f2; background-color: rgb(139 198 242 / 15%); }
+  ::highlight(wc-folio-dark-ver) { color: #d5aff2; background-color: rgb(213 175 242 / 15%); }
+
+  ::highlight(wc-celadon-light-pos) { color: #1e6e50; background-color: rgb(30 110 80 / 12%); }
+  ::highlight(wc-celadon-light-neg) { color: #b83b32; background-color: rgb(184 59 50 / 12%); }
+  ::highlight(wc-celadon-light-num) { color: #1f5d7a; background-color: rgb(31 93 122 / 11%); }
+  ::highlight(wc-celadon-light-ver) { color: #6a4c8a; background-color: rgb(106 76 138 / 11%); }
+
+  ::highlight(wc-celadon-dark-pos) { color: #7cd4aa; background-color: rgb(124 212 170 / 15%); }
+  ::highlight(wc-celadon-dark-neg) { color: #f08e84; background-color: rgb(240 142 132 / 15%); }
+  ::highlight(wc-celadon-dark-num) { color: #86c5e8; background-color: rgb(134 197 232 / 14%); }
+  ::highlight(wc-celadon-dark-ver) { color: #c8a8eb; background-color: rgb(200 168 235 / 14%); }
+}

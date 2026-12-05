@@ -1,0 +1,708 @@
+/* ==========================================================================
+   Washi & Clay (素笺陶墨) — Codex Desktop Theme Stylesheet
+   Marker prefix owned by CodexHost Desktop runtime: data-cx-washi-clay-*
+   ========================================================================== */
+
+@media (forced-colors: none) {
+  /* ------------------------------------------------------------------------
+     1. PALETTE TOKENS (3 Original Paper Suites × Light & Dark)
+     ------------------------------------------------------------------------ */
+
+  /* 1A. Washi & Clay (素笺陶墨 · Flagship Default) — Light */
+  :root[data-cx-washi-clay-active][data-cx-washi-clay-palette-washi-clay][data-cx-washi-clay-light] {
+    color-scheme: light !important;
+    --wc-canvas: #f7f3ea;
+    --wc-sidebar: #efeae0;
+    --wc-surface: #fcfaf5;
+    --wc-raised: #f1ece1;
+    --wc-bubble: #ebe4d6;
+    --wc-code: #f3efe6;
+    --wc-code-bar: #eae4d8;
+    --wc-quote: #f2ece0;
+    --wc-table-head: #ede7da;
+    --wc-table-stripe: rgb(120 96 68 / 3.5%);
+
+    --wc-ink: #221e1a;
+    --wc-secondary: #5a5248;
+    --wc-muted: #7d7468;
+    --wc-inverse: #fcfaf5;
+
+    --wc-border-soft: rgb(88 70 48 / 9%);
+    --wc-border: rgb(88 70 48 / 16%);
+    --wc-border-bold: rgb(88 70 48 / 28%);
+    --wc-hover: rgb(72 56 38 / 5.5%);
+    --wc-selected: rgb(196 91 56 / 11%);
+
+    --wc-accent: #c45b38;
+    --wc-accent-ink: #9f4122;
+    --wc-accent-soft: #f5dfd5;
+    --wc-accent-glow: rgb(196 91 56 / 16%);
+    --wc-action: #b64e2c;
+    --wc-action-hover: #963d20;
+
+    --wc-h1: #2b211a;
+    --wc-h2: #8f3c22;
+    --wc-h3: #2e5d5b;
+    --wc-strong-ink: #9c3d20;
+    --wc-strong-mark: rgb(228 168 106 / 28%);
+    --wc-em: #6e5339;
+    --wc-inline-bg: #eee7da;
+    --wc-inline-border: rgb(156 61 32 / 18%);
+    --wc-inline-ink: #8f3b22;
+    --wc-link: #295c82;
+    --wc-marker: #c45b38;
+    --wc-quote-bar: #c45b38;
+
+    --wc-data-pos-ink: #1e6b48;
+    --wc-data-pos-bg: rgb(30 107 72 / 11%);
+    --wc-data-neg-ink: #b5382e;
+    --wc-data-neg-bg: rgb(181 56 46 / 11%);
+    --wc-data-num-ink: #255a7d;
+    --wc-data-num-bg: rgb(37 90 125 / 10%);
+    --wc-data-ver-ink: #7a4b88;
+    --wc-data-ver-bg: rgb(122 75 136 / 11%);
+
+    --wc-shadow-card: 0 1px 2px rgb(58 44 28 / 6%), 0 8px 24px rgb(58 44 28 / 7%);
+    --wc-inset-top: inset 0 1px 0 rgb(255 255 255 / 78%);
+  }
+
+  /* 1B. Washi & Clay (素笺陶墨 · Flagship Default) — Dark */
+  :root[data-cx-washi-clay-active][data-cx-washi-clay-palette-washi-clay][data-cx-washi-clay-dark] {
+    color-scheme: dark !important;
+    --wc-canvas: #1b1916;
+    --wc-sidebar: #141210;
+    --wc-surface: #24211d;
+    --wc-raised: #2d2924;
+    --wc-bubble: #2a2520;
+    --wc-code: #151310;
+    --wc-code-bar: #211e1a;
+    --wc-quote: #221f1b;
+    --wc-table-head: #24201c;
+    --wc-table-stripe: rgb(255 238 214 / 2.5%);
+
+    --wc-ink: #efeae0;
+    --wc-secondary: #c1b8aa;
+    --wc-muted: #938a7d;
+    --wc-inverse: #191613;
+
+    --wc-border-soft: rgb(245 232 212 / 8%);
+    --wc-border: rgb(245 232 212 / 14%);
+    --wc-border-bold: rgb(245 232 212 / 24%);
+    --wc-hover: rgb(245 236 222 / 6%);
+    --wc-selected: rgb(222 126 91 / 14%);
+
+    --wc-accent: #de7e5b;
+    --wc-accent-ink: #eb9879;
+    --wc-accent-soft: #412a21;
+    --wc-accent-glow: rgb(222 126 91 / 20%);
+    --wc-action: #c4623e;
+    --wc-action-hover: #d87450;
+
+    --wc-h1: #f5efe4;
+    --wc-h2: #e79678;
+    --wc-h3: #83beb7;
+    --wc-strong-ink: #eba182;
+    --wc-strong-mark: rgb(222 146 91 / 24%);
+    --wc-em: #d4bf9f;
+    --wc-inline-bg: #2a241f;
+    --wc-inline-border: rgb(222 126 91 / 24%);
+    --wc-inline-ink: #eeaa8e;
+    --wc-link: #8bb8de;
+    --wc-marker: #de7e5b;
+    --wc-quote-bar: #de7e5b;
+
+    --wc-data-pos-ink: #7cd1a4;
+    --wc-data-pos-bg: rgb(124 209 164 / 13%);
+    --wc-data-neg-ink: #f08e84;
+    --wc-data-neg-bg: rgb(240 142 132 / 14%);
+    --wc-data-num-ink: #89bfe6;
+    --wc-data-num-bg: rgb(137 191 230 / 13%);
+    --wc-data-ver-ink: #cba6e6;
+    --wc-data-ver-bg: rgb(203 166 230 / 13%);
+
+    --wc-shadow-card: 0 2px 4px rgb(0 0 0 / 28%), 0 12px 28px rgb(0 0 0 / 34%);
+    --wc-inset-top: inset 0 1px 0 rgb(255 245 230 / 6%);
+  }
+
+  /* 2A. Atelier Folio (拾光手账) — Light */
+  :root[data-cx-washi-clay-active][data-cx-washi-clay-palette-atelier-folio][data-cx-washi-clay-light] {
+    color-scheme: light !important;
+    --wc-canvas: #faf7f0;
+    --wc-sidebar: #f2ece0;
+    --wc-surface: #ffffff;
+    --wc-raised: #f4eee1;
+    --wc-bubble: #efe7d5;
+    --wc-code: #f6f2e9;
+    --wc-code-bar: #ede6d7;
+    --wc-quote: #fcf6e6;
+    --wc-table-head: #f1e9d8;
+    --wc-table-stripe: rgb(168 128 66 / 4.5%);
+
+    --wc-ink: #1f1b16;
+    --wc-secondary: #574e42;
+    --wc-muted: #7c7162;
+    --wc-inverse: #ffffff;
+
+    --wc-border-soft: rgb(110 86 50 / 10%);
+    --wc-border: rgb(110 86 50 / 18%);
+    --wc-border-bold: rgb(110 86 50 / 30%);
+    --wc-hover: rgb(104 78 40 / 6%);
+    --wc-selected: rgb(208 104 52 / 12%);
+
+    --wc-accent: #d46534;
+    --wc-accent-ink: #b04b20;
+    --wc-accent-soft: #fae2d2;
+    --wc-accent-glow: rgb(212 101 52 / 18%);
+    --wc-action: #c65827;
+    --wc-action-hover: #a5441a;
+
+    --wc-h1: #1f1b16;
+    --wc-h2: #b54c22;
+    --wc-h3: #8c6218;
+    --wc-strong-ink: #a8421b;
+    --wc-strong-mark: rgb(246 196 92 / 36%);
+    --wc-em: #75532c;
+    --wc-inline-bg: #f4ebd8;
+    --wc-inline-border: rgb(184 96 36 / 24%);
+    --wc-inline-ink: #a6461d;
+    --wc-link: #1f638d;
+    --wc-marker: #d46534;
+    --wc-quote-bar: #d9902b;
+
+    --wc-data-pos-ink: #166e46;
+    --wc-data-pos-bg: rgb(26 130 82 / 14%);
+    --wc-data-neg-ink: #bd312c;
+    --wc-data-neg-bg: rgb(198 54 48 / 13%);
+    --wc-data-num-ink: #1d5d8c;
+    --wc-data-num-bg: rgb(34 106 160 / 12%);
+    --wc-data-ver-ink: #7d4596;
+    --wc-data-ver-bg: rgb(134 74 162 / 13%);
+
+    --wc-shadow-card: 0 2px 4px rgb(74 52 24 / 6%), 0 10px 26px rgb(74 52 24 / 8%);
+    --wc-inset-top: inset 0 1px 0 rgb(255 255 255 / 92%);
+  }
+
+  /* 2B. Atelier Folio (拾光手账) — Dark */
+  :root[data-cx-washi-clay-active][data-cx-washi-clay-palette-atelier-folio][data-cx-washi-clay-dark] {
+    color-scheme: dark !important;
+    --wc-canvas: #1e1b17;
+    --wc-sidebar: #161411;
+    --wc-surface: #28241e;
+    --wc-raised: #332d25;
+    --wc-bubble: #302a21;
+    --wc-code: #171411;
+    --wc-code-bar: #25201a;
+    --wc-quote: #272219;
+    --wc-table-head: #2a251e;
+    --wc-table-stripe: rgb(255 228 182 / 3%);
+
+    --wc-ink: #f3ede2;
+    --wc-secondary: #c7bca9;
+    --wc-muted: #9b8f7c;
+    --wc-inverse: #1c1814;
+
+    --wc-border-soft: rgb(248 228 196 / 9%);
+    --wc-border: rgb(248 228 196 / 16%);
+    --wc-border-bold: rgb(248 228 196 / 26%);
+    --wc-hover: rgb(252 238 216 / 6.5%);
+    --wc-selected: rgb(235 142 82 / 16%);
+
+    --wc-accent: #e88952;
+    --wc-accent-ink: #f2a474;
+    --wc-accent-soft: #472e1e;
+    --wc-accent-glow: rgb(232 137 82 / 22%);
+    --wc-action: #d2723c;
+    --wc-action-hover: #e4844e;
+
+    --wc-h1: #f7f1e5;
+    --wc-h2: #f0a170;
+    --wc-h3: #e8c174;
+    --wc-strong-ink: #f3ae7e;
+    --wc-strong-mark: rgb(238 178 78 / 26%);
+    --wc-em: #dec69f;
+    --wc-inline-bg: #2f281f;
+    --wc-inline-border: rgb(232 137 82 / 28%);
+    --wc-inline-ink: #f5b384;
+    --wc-link: #87c0eb;
+    --wc-marker: #e88952;
+    --wc-quote-bar: #e6b458;
+
+    --wc-data-pos-ink: #78dbab;
+    --wc-data-pos-bg: rgb(120 219 171 / 16%);
+    --wc-data-neg-ink: #f79288;
+    --wc-data-neg-bg: rgb(247 146 136 / 16%);
+    --wc-data-num-ink: #8bc6f2;
+    --wc-data-num-bg: rgb(139 198 242 / 15%);
+    --wc-data-ver-ink: #d5aff2;
+    --wc-data-ver-bg: rgb(213 175 242 / 15%);
+
+    --wc-shadow-card: 0 2px 5px rgb(0 0 0 / 32%), 0 14px 30px rgb(0 0 0 / 38%);
+    --wc-inset-top: inset 0 1px 0 rgb(255 240 216 / 7%);
+  }
+
+  /* 3A. Ink & Celadon (砚纸青釉) — Light */
+  :root[data-cx-washi-clay-active][data-cx-washi-clay-palette-ink-celadon][data-cx-washi-clay-light] {
+    color-scheme: light !important;
+    --wc-canvas: #f5f5ef;
+    --wc-sidebar: #ecece4;
+    --wc-surface: #fbfbf8;
+    --wc-raised: #ecece3;
+    --wc-bubble: #e6ebe6;
+    --wc-code: #eff1ec;
+    --wc-code-bar: #e5e8e1;
+    --wc-quote: #edf1ed;
+    --wc-table-head: #e6eae5;
+    --wc-table-stripe: rgb(42 84 78 / 3.5%);
+
+    --wc-ink: #1a201f;
+    --wc-secondary: #495452;
+    --wc-muted: #6c7774;
+    --wc-inverse: #fbfbf8;
+
+    --wc-border-soft: rgb(38 66 62 / 9%);
+    --wc-border: rgb(38 66 62 / 16%);
+    --wc-border-bold: rgb(38 66 62 / 26%);
+    --wc-hover: rgb(32 62 58 / 5.5%);
+    --wc-selected: rgb(44 114 108 / 11%);
+
+    --wc-accent: #2d736c;
+    --wc-accent-ink: #1e5751;
+    --wc-accent-soft: #d9ebe8;
+    --wc-accent-glow: rgb(45 115 108 / 16%);
+    --wc-action: #276861;
+    --wc-action-hover: #1d524c;
+
+    --wc-h1: #182322;
+    --wc-h2: #24615b;
+    --wc-h3: #9e452e;
+    --wc-strong-ink: #b3492e;
+    --wc-strong-mark: rgb(196 106 72 / 19%);
+    --wc-em: #3b635e;
+    --wc-inline-bg: #e7eeeb;
+    --wc-inline-border: rgb(45 115 108 / 22%);
+    --wc-inline-ink: #1e5c56;
+    --wc-link: #235d8c;
+    --wc-marker: #c25539;
+    --wc-quote-bar: #2d736c;
+
+    --wc-data-pos-ink: #1e6e50;
+    --wc-data-pos-bg: rgb(30 110 80 / 11%);
+    --wc-data-neg-ink: #b83b32;
+    --wc-data-neg-bg: rgb(184 59 50 / 11%);
+    --wc-data-num-ink: #1f5d7a;
+    --wc-data-num-bg: rgb(31 93 122 / 10%);
+    --wc-data-ver-ink: #6a4c8a;
+    --wc-data-ver-bg: rgb(106 76 138 / 10%);
+
+    --wc-shadow-card: 0 1px 3px rgb(22 44 40 / 6%), 0 8px 24px rgb(22 44 40 / 6%);
+    --wc-inset-top: inset 0 1px 0 rgb(255 255 255 / 84%);
+  }
+
+  /* 3B. Ink & Celadon (砚纸青釉) — Dark */
+  :root[data-cx-washi-clay-active][data-cx-washi-clay-palette-ink-celadon][data-cx-washi-clay-dark] {
+    color-scheme: dark !important;
+    --wc-canvas: #171a1a;
+    --wc-sidebar: #111414;
+    --wc-surface: #202524;
+    --wc-raised: #29302f;
+    --wc-bubble: #232b2a;
+    --wc-code: #121515;
+    --wc-code-bar: #1d2222;
+    --wc-quote: #1d2322;
+    --wc-table-head: #202626;
+    --wc-table-stripe: rgb(192 232 224 / 2.5%);
+
+    --wc-ink: #eaece8;
+    --wc-secondary: #b4bebc;
+    --wc-muted: #869290;
+    --wc-inverse: #141818;
+
+    --wc-border-soft: rgb(210 236 230 / 8%);
+    --wc-border: rgb(210 236 230 / 14%);
+    --wc-border-bold: rgb(210 236 230 / 24%);
+    --wc-hover: rgb(214 240 235 / 6%);
+    --wc-selected: rgb(108 184 174 / 15%);
+
+    --wc-accent: #6db9ae;
+    --wc-accent-ink: #8cd0c6;
+    --wc-accent-soft: #1f3936;
+    --wc-accent-glow: rgb(109 185 174 / 20%);
+    --wc-action: #4f9e93;
+    --wc-action-hover: #62b1a6;
+
+    --wc-h1: #f0f3ef;
+    --wc-h2: #82cbc0;
+    --wc-h3: #e39678;
+    --wc-strong-ink: #e8997b;
+    --wc-strong-mark: rgb(226 142 104 / 22%);
+    --wc-em: #a8ccc6;
+    --wc-inline-bg: #1f2928;
+    --wc-inline-border: rgb(109 185 174 / 26%);
+    --wc-inline-ink: #8fd4ca;
+    --wc-link: #87bae8;
+    --wc-marker: #df8669;
+    --wc-quote-bar: #6db9ae;
+
+    --wc-data-pos-ink: #7cd4aa;
+    --wc-data-pos-bg: rgb(124 212 170 / 14%);
+    --wc-data-neg-ink: #f08e84;
+    --wc-data-neg-bg: rgb(240 142 132 / 14%);
+    --wc-data-num-ink: #86c5e8;
+    --wc-data-num-bg: rgb(134 197 232 / 13%);
+    --wc-data-ver-ink: #c8a8eb;
+    --wc-data-ver-bg: rgb(200 168 235 / 13%);
+
+    --wc-shadow-card: 0 2px 5px rgb(0 0 0 / 32%), 0 12px 28px rgb(0 0 0 / 38%);
+    --wc-inset-top: inset 0 1px 0 rgb(220 248 242 / 6%);
+  }
+
+  /* ------------------------------------------------------------------------
+     2. TYPOGRAPHY PRESETS
+     ------------------------------------------------------------------------ */
+  :root[data-cx-washi-clay-active] {
+    --wc-font-code: "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas, "Microsoft YaHei UI", monospace;
+    --wc-font-sans: "Segoe UI Variable Text", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Segoe UI", sans-serif;
+    --wc-font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STZhongsong", "FangSong", serif;
+    --wc-font-mixed: "Iowan Old Style", "Palatino Linotype", Georgia, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", sans-serif;
+    --wc-prose: var(--wc-font-mixed);
+    --wc-heading: var(--wc-font-serif);
+  }
+  :root[data-cx-washi-clay-active][data-cx-washi-clay-font-sans] {
+    --wc-prose: var(--wc-font-sans);
+    --wc-heading: var(--wc-font-sans);
+  }
+  :root[data-cx-washi-clay-active][data-cx-washi-clay-font-serif] {
+    --wc-prose: var(--wc-font-serif);
+    --wc-heading: var(--wc-font-serif);
+  }
+  :root[data-cx-washi-clay-active][data-cx-washi-clay-font-mixed] {
+    --wc-prose: var(--wc-font-mixed);
+    --wc-heading: var(--wc-font-serif);
+  }
+
+  /* ------------------------------------------------------------------------
+     3. DESKTOP SHELL SEMANTIC TOKEN OVERRIDES
+     ------------------------------------------------------------------------ */
+  :root[data-cx-washi-clay-active],
+  :root[data-cx-washi-clay-active] :is([data-theme], [data-app-shell-frame], [data-app-shell-main-surface]) {
+    --app-color-background-surface: var(--wc-canvas);
+    --app-color-background-surface-under: var(--wc-sidebar);
+    --app-color-background-shell: var(--wc-sidebar);
+    --app-color-background-elevated-primary: var(--wc-surface);
+    --app-color-background-elevated-primary-opaque: var(--wc-surface);
+    --app-color-background-elevated-secondary: var(--wc-raised);
+    --app-color-background-elevated-secondary-opaque: var(--wc-raised);
+    --app-color-background-application-menu: var(--wc-surface);
+    --app-color-background-editor-opaque: var(--wc-code);
+
+    --app-color-text-foreground: var(--wc-ink);
+    --app-color-text-foreground-secondary: var(--wc-secondary);
+    --app-color-text-foreground-tertiary: var(--wc-muted);
+    --app-color-text-secondary: var(--wc-secondary);
+    --app-color-icon-primary: var(--wc-ink);
+    --app-color-icon-secondary: var(--wc-secondary);
+    --app-color-icon-tertiary: var(--wc-muted);
+
+    --app-color-border: var(--wc-border);
+    --app-color-border-light: var(--wc-border-soft);
+    --app-color-border-heavy: var(--wc-border-bold);
+    --app-color-text-accent: var(--wc-accent-ink);
+    --app-color-icon-accent: var(--wc-accent);
+    --app-color-accent-blue: var(--wc-link);
+    --app-color-border-focus: var(--wc-accent);
+    --app-color-text-on-accent: var(--wc-inverse);
+    --app-color-background-accent: var(--wc-selected);
+    --app-color-background-accent-hover: var(--wc-accent-soft);
+
+    --color-surface: var(--wc-canvas);
+    --color-surface-canvas: var(--wc-canvas);
+    --color-surface-card: var(--wc-surface);
+    --color-surface-secondary: var(--wc-sidebar);
+    --color-surface-tertiary: var(--wc-raised);
+    --color-surface-elevated: var(--wc-surface);
+    --color-surface-elevated-secondary: var(--wc-raised);
+    --color-background-default: var(--wc-canvas);
+    --color-background-surface: var(--wc-surface);
+
+    --color-background-primary-solid: var(--wc-action);
+    --color-background-primary-solid-hover: var(--wc-action-hover);
+    --color-text-primary-solid: var(--wc-inverse);
+    --color-background-composer-primary: var(--wc-action);
+    --color-text-composer-primary: var(--wc-inverse);
+    --color-background-user-message: var(--wc-bubble);
+    --color-background-user-message-compact: var(--wc-bubble);
+    --color-background-primary-ghost-hover: var(--wc-hover);
+    --color-background-secondary-ghost-hover: var(--wc-hover);
+
+    --color-token-bg-primary: var(--wc-canvas);
+    --color-token-bg-secondary: var(--wc-surface);
+    --color-token-bg-tertiary: var(--wc-raised);
+    --color-token-main-surface-primary: var(--wc-canvas);
+    --color-token-side-bar-background: var(--wc-sidebar);
+    --color-token-side-bar-section-header-background: var(--wc-sidebar);
+    --color-token-side-bar-title-background: var(--wc-sidebar);
+    --color-token-panel-background: var(--wc-surface);
+    --color-token-dropdown-background: var(--wc-surface);
+    --color-token-menu-background: var(--wc-surface);
+    --color-token-input-background: var(--wc-surface);
+    --color-token-editor-background: var(--wc-code);
+    --color-token-title-bar-active-background: var(--wc-sidebar);
+    --color-token-title-bar-inactive-background: var(--wc-sidebar);
+    --color-token-title-bar-active-foreground: var(--wc-ink);
+    --color-token-title-bar-inactive-foreground: var(--wc-muted);
+
+    --color-text: var(--wc-ink);
+    --color-text-emphasis: var(--wc-ink);
+    --color-text-primary: var(--wc-ink);
+    --color-text-secondary: var(--wc-secondary);
+    --color-text-tertiary: var(--wc-muted);
+    --color-token-foreground: var(--wc-ink);
+    --color-token-text-primary: var(--wc-ink);
+    --color-token-text-secondary: var(--wc-secondary);
+    --color-token-text-tertiary: var(--wc-muted);
+    --color-token-description-foreground: var(--wc-muted);
+    --color-token-icon-foreground: var(--wc-ink);
+    --color-token-input-foreground: var(--wc-ink);
+    --color-token-menu-foreground: var(--wc-ink);
+    --color-token-dropdown-foreground: var(--wc-ink);
+
+    --color-border: var(--wc-border);
+    --color-border-default: var(--wc-border);
+    --color-border-subtle: var(--wc-border-soft);
+    --color-border-strong: var(--wc-border-bold);
+    --color-token-border: var(--wc-border);
+    --color-token-border-default: var(--wc-border);
+    --color-token-list-hover-background: var(--wc-hover);
+    --color-token-list-active-selection-background: var(--wc-selected);
+    --color-token-menu-selection-background: var(--wc-hover);
+    --menu-background-color: var(--wc-surface);
+    --input-soft-background-color: var(--wc-surface);
+
+    --codex-theme-accent-color: var(--wc-accent);
+    --codex-theme-accent-text: var(--wc-accent-ink);
+    --codex-theme-accent-icon: var(--wc-accent);
+    --codex-theme-accent-background-subtle: var(--wc-selected);
+    --codex-theme-accent-background-hover: var(--wc-accent-soft);
+    --color-text-info: var(--wc-link);
+    --accent-icon: var(--wc-accent);
+    --color-ring: var(--wc-accent);
+    --focus-outline-color: var(--wc-accent);
+    --color-background-accent-action: var(--wc-action);
+
+    accent-color: var(--wc-accent);
+  }
+
+  :root[data-cx-washi-clay-active] body {
+    background-color: var(--wc-canvas);
+    color: var(--wc-ink);
+  }
+
+  /* ------------------------------------------------------------------------
+     4. SUBTLE TO HEAVY TACTILE PAPER GRAIN OVERLAY
+     ------------------------------------------------------------------------ */
+  :root[data-cx-washi-clay-active]:is([data-cx-washi-clay-grain-fine], [data-cx-washi-clay-grain-rich], [data-cx-washi-clay-grain-heavy]) body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background-repeat: repeat;
+    background-size: 220px 220px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+  }
+  :root[data-cx-washi-clay-active][data-cx-washi-clay-grain-fine][data-cx-washi-clay-light] body::after {
+    opacity: 0.04;
+    mix-blend-mode: multiply;
+  }
+  :root[data-cx-washi-clay-active][data-cx-washi-clay-grain-fine][data-cx-washi-clay-dark] body::after {
+    opacity: 0.055;
+    mix-blend-mode: soft-light;
+  }
+  :root[data-cx-washi-clay-active][data-cx-washi-clay-grain-rich] body::after {
+    background-size: 280px 280px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.065 0.075' numOctaves='4' seed='7' stitchTiles='stitch' result='t'/%3E%3CfeDiffuseLighting in='t' lighting-color='%23fff8ec' surfaceScale='1.5' result='l'%3E%3CfeDistantLight azimuth='45' elevation='64'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3Cg fill='none' stroke='%2378644c' stroke-opacity='0.22' stroke-width='0.8' stroke-linecap='round'%3E%3Cpath d='M22 34c9-3 18-1 26 2'/%3E%3Cpath d='M148 18c-6 8-10 15-12 24'/%3E%3Cpath d='M214 96c11 4 19 10 27 14'/%3E%3Cpath d='M74 152c-10 4-17 11-24 19'/%3E%3Cpath d='M182 212c12-2 22-6 31-11'/%3E%3Cpath d='M42 238c8 5 17 8 27 7'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  :root[data-cx-washi-clay-active][data-cx-washi-clay-grain-rich][data-cx-washi-clay-light] body::after {
+    opacity: 0.16;
+    mix-blend-mode: multiply;
+  }
+  :root[data-cx-washi-clay-active][data-cx-washi-clay-grain-rich][data-cx-washi-clay-dark] body::after {
+    background-size: 280px 280px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='pd'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.075 0.085' numOctaves='4' seed='7' stitchTiles='stitch' result='t'/%3E%3CfeDiffuseLighting in='t' lighting-color='%23ffe9c8' surfaceScale='2.1' result='l'%3E%3CfeDistantLight azimuth='45' elevation='44'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23pd)'/%3E%3Cg fill='none' stroke='%23e6d3b3' stroke-opacity='0.34' stroke-width='0.85' stroke-linecap='round'%3E%3Cpath d='M22 34c9-3 18-1 26 2'/%3E%3Cpath d='M148 18c-6 8-10 15-12 24'/%3E%3Cpath d='M214 96c11 4 19 10 27 14'/%3E%3Cpath d='M74 152c-10 4-17 11-24 19'/%3E%3Cpath d='M182 212c12-2 22-6 31-11'/%3E%3Cpath d='M42 238c8 5 17 8 27 7'/%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.08;
+    mix-blend-mode: screen;
+  }
+  :root[data-cx-washi-clay-active][data-cx-washi-clay-grain-heavy] body::after {
+    background-repeat: repeat, repeat, no-repeat;
+    background-size: 320px 320px, 180px 180px, 100% 100%;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.058 0.068' numOctaves='5' seed='11' stitchTiles='stitch' result='t'/%3E%3CfeDiffuseLighting in='t' lighting-color='%23fff6e6' surfaceScale='2.5' result='l'%3E%3CfeDistantLight azimuth='42' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3Cg fill='none' stroke='%236c553b' stroke-opacity='0.34' stroke-width='0.95' stroke-linecap='round'%3E%3Cpath d='M18 32c14-5 27-2 38 4'/%3E%3Cpath d='M132 16c-9 12-15 23-18 36'/%3E%3Cpath d='M238 48c15 6 25 14 35 21'/%3E%3Cpath d='M68 122c-14 6-24 15-34 26'/%3E%3Cpath d='M174 146c18-3 31-9 44-16'/%3E%3Cpath d='M282 178c-11 10-19 21-24 34'/%3E%3Cpath d='M36 226c14 8 27 11 41 10'/%3E%3Cpath d='M148 264c12 5 22 12 31 20'/%3E%3Cpath d='M242 276c-14 3-26 9-36 17'/%3E%3C/g%3E%3Cg fill='none' stroke='%23d8c3a3' stroke-opacity='0.32' stroke-width='0.8' stroke-linecap='round'%3E%3Cpath d='M92 64c11 4 21 3 31-2'/%3E%3Cpath d='M206 102c-8 11-12 21-14 32'/%3E%3Cpath d='M118 198c15 2 27 7 37 14'/%3E%3Cpath d='M26 286c11-7 23-11 35-12'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='0.5'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at 50% 30%, transparent 52%, rgb(72 54 34 / 16%) 100%);
+  }
+  :root[data-cx-washi-clay-active][data-cx-washi-clay-grain-heavy][data-cx-washi-clay-light] body::after {
+    opacity: 0.34;
+    mix-blend-mode: multiply;
+  }
+  :root[data-cx-washi-clay-active][data-cx-washi-clay-grain-heavy][data-cx-washi-clay-dark] body::after {
+    background-repeat: repeat, repeat, no-repeat;
+    background-size: 320px 320px, 180px 180px, 100% 100%;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='wd'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.072 0.086' numOctaves='5' seed='11' stitchTiles='stitch' result='t'/%3E%3CfeDiffuseLighting in='t' lighting-color='%23ffe9c8' surfaceScale='2.7' result='l'%3E%3CfeDistantLight azimuth='42' elevation='42'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23wd)'/%3E%3Cg fill='none' stroke='%23ebd4b0' stroke-opacity='0.44' stroke-width='0.9' stroke-linecap='round'%3E%3Cpath d='M18 32c14-5 27-2 38 4'/%3E%3Cpath d='M132 16c-9 12-15 23-18 36'/%3E%3Cpath d='M238 48c15 6 25 14 35 21'/%3E%3Cpath d='M68 122c-14 6-24 15-34 26'/%3E%3Cpath d='M174 146c18-3 31-9 44-16'/%3E%3Cpath d='M282 178c-11 10-19 21-24 34'/%3E%3Cpath d='M36 226c14 8 27 11 41 10'/%3E%3Cpath d='M148 264c12 5 22 12 31 20'/%3E%3Cpath d='M242 276c-14 3-26 9-36 17'/%3E%3C/g%3E%3Cg fill='none' stroke='%23d89c78' stroke-opacity='0.3' stroke-width='0.75' stroke-linecap='round'%3E%3Cpath d='M92 64c11 4 21 3 31-2'/%3E%3Cpath d='M206 102c-8 11-12 21-14 32'/%3E%3Cpath d='M118 198c15 2 27 7 37 14'/%3E%3Cpath d='M26 286c11-7 23-11 35-12'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='fd'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fd)' opacity='0.5'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at 50% 25%, rgb(255 234 200 / 10%) 0%, transparent 64%);
+    opacity: 0.135;
+    mix-blend-mode: screen;
+  }
+
+  /* ------------------------------------------------------------------------
+     5. DESKTOP CHROME & INTERACTION POLISH
+     ------------------------------------------------------------------------ */
+  :root[data-cx-washi-clay-active] ::selection {
+    background: var(--wc-accent-glow);
+  }
+  :root[data-cx-washi-clay-active] :is(input, textarea, [contenteditable="true"]) {
+    caret-color: var(--wc-accent);
+  }
+  :root[data-cx-washi-clay-active] nav[data-app-navigation-rail] {
+    background-color: var(--wc-sidebar);
+  }
+  :root[data-cx-washi-clay-active] nav[data-app-navigation-rail]
+    :is(button[aria-current="page"], a[aria-current="page"], [aria-selected="true"], [data-active="true"]) {
+    box-shadow: inset 3px 0 0 var(--wc-accent);
+    background-color: var(--wc-selected);
+  }
+  :root[data-cx-washi-clay-active] [data-composer-surface-variant] {
+    border-radius: 16px;
+    border-color: var(--wc-border);
+    box-shadow: var(--wc-shadow-card), var(--wc-inset-top);
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+  :root[data-cx-washi-clay-active] [data-composer-surface-variant]:focus-within {
+    border-color: var(--wc-accent);
+    box-shadow: var(--wc-shadow-card), 0 0 0 3px var(--wc-accent-glow);
+  }
+
+  /* ------------------------------------------------------------------------
+     6. DESKTOP MARKDOWN & SEMANTIC CONTENT COLORING
+     ------------------------------------------------------------------------ */
+  :root[data-cx-washi-clay-active] [data-app-shell-main-surface] :is(.prose, .markdown, [class*="markdown"], [data-message-author-role="assistant"]) {
+    font-family: var(--wc-prose);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :root[data-cx-washi-clay-active] [data-app-shell-main-surface] :is(.prose, .markdown, [class*="markdown"], [data-message-author-role="assistant"]) h1 {
+    font-family: var(--wc-heading);
+    color: var(--wc-h1);
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid color-mix(in srgb, var(--wc-accent) 30%, var(--wc-border-soft));
+  }
+  :root[data-cx-washi-clay-active] [data-app-shell-main-surface] :is(.prose, .markdown, [class*="markdown"], [data-message-author-role="assistant"]) h2 {
+    font-family: var(--wc-heading);
+    color: var(--wc-h2);
+    padding-left: 10px;
+    border-left: 3px solid var(--wc-accent);
+  }
+  :root[data-cx-washi-clay-active] [data-app-shell-main-surface] :is(.prose, .markdown, [class*="markdown"], [data-message-author-role="assistant"]) h3 {
+    font-family: var(--wc-heading);
+    color: var(--wc-h3);
+  }
+
+  :root[data-cx-washi-clay-active][data-cx-washi-clay-em-ink]
+    [data-app-shell-main-surface] :is(.prose, .markdown, [class*="markdown"], [data-message-author-role="assistant"])
+    :is(strong, b):not(h1 *, h2 *, h3 *, h4 *, pre *, code *) {
+    color: var(--wc-strong-ink);
+    font-weight: 660;
+  }
+  :root[data-cx-washi-clay-active][data-cx-washi-clay-em-marker]
+    [data-app-shell-main-surface] :is(.prose, .markdown, [class*="markdown"], [data-message-author-role="assistant"])
+    :is(strong, b):not(h1 *, h2 *, h3 *, h4 *, pre *, code *) {
+    color: var(--wc-ink);
+    font-weight: 650;
+    background: linear-gradient(180deg, transparent 36%, var(--wc-strong-mark) 36%, var(--wc-strong-mark) 96%, transparent 96%);
+    padding: 0 3px;
+    border-radius: 3px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  :root[data-cx-washi-clay-active] [data-app-shell-main-surface] :is(.prose, .markdown, [class*="markdown"], [data-message-author-role="assistant"]) em {
+    color: var(--wc-em);
+  }
+  :root[data-cx-washi-clay-active] [data-app-shell-main-surface] :is(.prose, .markdown, [class*="markdown"], [data-message-author-role="assistant"]) :not(pre) > code {
+    font-family: var(--wc-font-code);
+    background-color: var(--wc-inline-bg);
+    border: 1px solid var(--wc-inline-border);
+    color: var(--wc-inline-ink);
+    border-radius: 5px;
+    padding: 0.5px 6px;
+  }
+  :root[data-cx-washi-clay-active] [data-app-shell-main-surface] :is(.prose, .markdown, [class*="markdown"], [data-message-author-role="assistant"]) blockquote {
+    border-left: 3px solid var(--wc-quote-bar);
+    background: var(--wc-quote);
+    color: var(--wc-secondary);
+    padding: 10px 15px;
+    border-radius: 0 10px 10px 0;
+    box-shadow: var(--wc-inset-top);
+  }
+  :root[data-cx-washi-clay-active] [data-app-shell-main-surface] :is(.prose, .markdown, [class*="markdown"], [data-message-author-role="assistant"]) li::marker {
+    color: var(--wc-marker);
+    font-weight: 600;
+  }
+  :root[data-cx-washi-clay-active] [data-app-shell-main-surface] :is(.prose, .markdown, [class*="markdown"], [data-message-author-role="assistant"]) pre {
+    font-family: var(--wc-font-code);
+    background: var(--wc-code);
+    border: 1px solid var(--wc-border);
+    border-radius: 10px;
+  }
+  :root[data-cx-washi-clay-active] [data-app-shell-main-surface] :is(.prose, .markdown, [class*="markdown"], [data-message-author-role="assistant"]) table {
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    background: var(--wc-surface);
+    border: 1px solid var(--wc-border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  :root[data-cx-washi-clay-active] [data-app-shell-main-surface] thead th {
+    background: var(--wc-table-head);
+    color: var(--wc-secondary);
+    border-bottom: 1.5px solid var(--wc-border);
+  }
+  :root[data-cx-washi-clay-active] [data-app-shell-main-surface] tbody tr:nth-child(even) {
+    background: var(--wc-table-stripe);
+  }
+
+  /* ------------------------------------------------------------------------
+     7. ZERO-DOM-MUTATION METRIC HIGHLIGHTING (Literal colors + root pseudo
+        for universal Chromium / WebView2 / Safari support)
+     ------------------------------------------------------------------------ */
+  ::highlight(wc-washi-light-pos) { color: #1e6b48; background-color: rgb(30 107 72 / 12%); }
+  ::highlight(wc-washi-light-neg) { color: #b5382e; background-color: rgb(181 56 46 / 12%); }
+  ::highlight(wc-washi-light-num) { color: #255a7d; background-color: rgb(37 90 125 / 11%); }
+  ::highlight(wc-washi-light-ver) { color: #7a4b88; background-color: rgb(122 75 136 / 11%); }
+
+  ::highlight(wc-washi-dark-pos) { color: #7cd1a4; background-color: rgb(124 209 164 / 15%); }
+  ::highlight(wc-washi-dark-neg) { color: #f08e84; background-color: rgb(240 142 132 / 16%); }
+  ::highlight(wc-washi-dark-num) { color: #89bfe6; background-color: rgb(137 191 230 / 15%); }
+  ::highlight(wc-washi-dark-ver) { color: #cba6e6; background-color: rgb(203 166 230 / 15%); }
+
+  ::highlight(wc-folio-light-pos) { color: #166e46; background-color: rgb(26 130 82 / 14%); }
+  ::highlight(wc-folio-light-neg) { color: #bd312c; background-color: rgb(198 54 48 / 13%); }
+  ::highlight(wc-folio-light-num) { color: #1d5d8c; background-color: rgb(34 106 160 / 12%); }
+  ::highlight(wc-folio-light-ver) { color: #7d4596; background-color: rgb(134 74 162 / 13%); }
+
+  ::highlight(wc-folio-dark-pos) { color: #78dbab; background-color: rgb(120 219 171 / 16%); }
+  ::highlight(wc-folio-dark-neg) { color: #f79288; background-color: rgb(247 146 136 / 16%); }
+  ::highlight(wc-folio-dark-num) { color: #8bc6f2; background-color: rgb(139 198 242 / 15%); }
+  ::highlight(wc-folio-dark-ver) { color: #d5aff2; background-color: rgb(213 175 242 / 15%); }
+
+  ::highlight(wc-celadon-light-pos) { color: #1e6e50; background-color: rgb(30 110 80 / 12%); }
+  ::highlight(wc-celadon-light-neg) { color: #b83b32; background-color: rgb(184 59 50 / 12%); }
+  ::highlight(wc-celadon-light-num) { color: #1f5d7a; background-color: rgb(31 93 122 / 11%); }
+  ::highlight(wc-celadon-light-ver) { color: #6a4c8a; background-color: rgb(106 76 138 / 11%); }
+
+  ::highlight(wc-celadon-dark-pos) { color: #7cd4aa; background-color: rgb(124 212 170 / 15%); }
+  ::highlight(wc-celadon-dark-neg) { color: #f08e84; background-color: rgb(240 142 132 / 15%); }
+  ::highlight(wc-celadon-dark-num) { color: #86c5e8; background-color: rgb(134 197 232 / 14%); }
+  ::highlight(wc-celadon-dark-ver) { color: #c8a8eb; background-color: rgb(200 168 235 / 14%); }
+}
