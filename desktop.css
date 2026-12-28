@@ -52,6 +52,7 @@
     --wc-link: #295c82;
     --wc-marker: #c45b38;
     --wc-quote-bar: #c45b38;
+    --wc-selection: rgb(196 91 56 / 18%);
 
     --wc-data-pos-ink: #1e6b48;
     --wc-data-pos-bg: rgb(30 107 72 / 11%);
@@ -110,6 +111,7 @@
     --wc-link: #8bb8de;
     --wc-marker: #de7e5b;
     --wc-quote-bar: #de7e5b;
+    --wc-selection: rgb(222 126 91 / 26%);
 
     --wc-data-pos-ink: #7cd1a4;
     --wc-data-pos-bg: rgb(124 209 164 / 13%);
@@ -168,6 +170,7 @@
     --wc-link: #1f638d;
     --wc-marker: #d46534;
     --wc-quote-bar: #d9902b;
+    --wc-selection: rgb(212 101 52 / 19%);
 
     --wc-data-pos-ink: #166e46;
     --wc-data-pos-bg: rgb(26 130 82 / 14%);
@@ -226,6 +229,7 @@
     --wc-link: #87c0eb;
     --wc-marker: #e88952;
     --wc-quote-bar: #e6b458;
+    --wc-selection: rgb(232 137 82 / 28%);
 
     --wc-data-pos-ink: #78dbab;
     --wc-data-pos-bg: rgb(120 219 171 / 16%);
@@ -284,6 +288,7 @@
     --wc-link: #235d8c;
     --wc-marker: #c25539;
     --wc-quote-bar: #2d736c;
+    --wc-selection: rgb(45 115 108 / 18%);
 
     --wc-data-pos-ink: #1e6e50;
     --wc-data-pos-bg: rgb(30 110 80 / 11%);
@@ -342,6 +347,7 @@
     --wc-link: #87bae8;
     --wc-marker: #df8669;
     --wc-quote-bar: #6db9ae;
+    --wc-selection: rgb(109 185 174 / 26%);
 
     --wc-data-pos-ink: #7cd4aa;
     --wc-data-pos-bg: rgb(124 212 170 / 14%);
@@ -559,18 +565,34 @@
      5. DESKTOP CHROME & INTERACTION POLISH
      ------------------------------------------------------------------------ */
   :root[data-cx-washi-clay-active] ::selection {
-    background: var(--wc-accent-glow);
+    background: var(--wc-selection, var(--wc-accent-glow));
   }
   :root[data-cx-washi-clay-active] :is(input, textarea, [contenteditable="true"]) {
     caret-color: var(--wc-accent);
   }
   :root[data-cx-washi-clay-active] nav[data-app-navigation-rail] {
     background-color: var(--wc-sidebar);
+    border-right: 1px solid var(--wc-border-soft);
+  }
+  :root[data-cx-washi-clay-active] nav[data-app-navigation-rail]
+    [role="treeitem"][aria-expanded="false"] {
+    background: transparent;
+    color: var(--wc-ink);
+    font-weight: 590;
+  }
+  :root[data-cx-washi-clay-active] nav[data-app-navigation-rail]
+    [role="treeitem"][aria-expanded="true"] {
+    background: transparent;
+    color: var(--wc-accent-ink);
+    font-weight: 630;
   }
   :root[data-cx-washi-clay-active] nav[data-app-navigation-rail]
     :is(button[aria-current="page"], a[aria-current="page"], [aria-selected="true"], [data-active="true"]) {
-    box-shadow: inset 3px 0 0 var(--wc-accent);
     background-color: var(--wc-selected);
+    color: var(--wc-ink);
+    font-weight: 600;
+    border-radius: 3px 8px 8px 3px;
+    box-shadow: inset 2.5px 0 0 var(--wc-accent);
   }
   :root[data-cx-washi-clay-active] [data-composer-surface-variant] {
     border-radius: 16px;
@@ -624,6 +646,12 @@
     border-radius: 3px;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
+  }
+  :root[data-cx-washi-clay-active][data-cx-washi-clay-em-classic]
+    [data-app-shell-main-surface] :is(.prose, .markdown, [class*="markdown"], [data-message-author-role="assistant"])
+    :is(strong, b):not(h1 *, h2 *, h3 *, h4 *, pre *, code *) {
+    color: var(--wc-ink);
+    font-weight: 700;
   }
 
   :root[data-cx-washi-clay-active] [data-app-shell-main-surface] :is(.prose, .markdown, [class*="markdown"], [data-message-author-role="assistant"]) em {
